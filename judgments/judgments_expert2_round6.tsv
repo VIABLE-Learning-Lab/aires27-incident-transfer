@@ -1,0 +1,142 @@
+label	pattern	incident_id	relevant
+P1-1	P1	1431	relevant
+P1-2	P1	1506	relevant
+P1-3	P1	1180	relevant
+P1-4	P1	1157	relevant
+P1-5	P1	1741	relevant
+P1-6	P1	1783	relevant
+P1-7	P1	1190	relevant
+P1-8	P1	1149	relevant
+P2-1	P2	1400	relevant
+P2-2	P2	734	relevant
+P2-3	P2	807	relevant
+P2-4	P2	1727	relevant
+P2-5	P2	1164	relevant
+P2-6	P2	1577	relevant
+P2-7	P2	1499	relevant
+P2-8	P2	1074	relevant
+P2-9	P2	1479	not relevant
+P2-10	P2	1571	relevant
+P2-11	P2	760	relevant
+P2-12	P2	731	relevant
+P2-13	P2	709	relevant
+P2-14	P2	770	relevant
+P2-15	P2	1453	relevant
+P2-16	P2	1447	relevant
+P2-17	P2	1740	relevant
+P2-18	P2	722	not relevant
+P2-19	P2	1510	not relevant
+P2-20	P2	1673	not relevant
+P2-21	P2	1746	not relevant
+P2-22	P2	1484	not relevant
+P2-23	P2	1248	relevant
+P2-24	P2	1724	relevant
+P2-25	P2	1692	not relevant
+P2-26	P2	678	relevant
+P2-27	P2	1193	relevant
+P2-28	P2	1247	relevant
+P2-29	P2	1252	relevant
+P2-30	P2	712	relevant
+P2-31	P2	1635	relevant
+P2-32	P2	1099	relevant
+P2-33	P2	998	relevant
+P2-34	P2	1187	relevant
+P2-35	P2	1299	relevant
+P2-36	P2	1682	relevant
+P2-37	P2	1765	relevant
+P2-38	P2	1701	relevant
+P2-39	P2	947	not relevant
+P2-40	P2	864	not relevant
+P2-41	P2	838	relevant
+P2-42	P2	1152	not relevant
+P2-43	P2	1138	relevant
+P2-44	P2	1216	relevant
+P2-45	P2	999	not relevant
+P2-46	P2	852	relevant
+P2-47	P2	1393	not relevant
+P2-48	P2	1813	relevant
+P2-49	P2	1196	relevant
+P2-50	P2	1205	relevant
+P3-1	P3	1812	relevant
+P3-2	P3	1489	relevant
+P3-3	P3	1157	relevant
+P3-4	P3	1609	relevant
+P3-5	P3	1166	relevant
+P3-6	P3	1783	relevant
+P3-7	P3	1190	relevant
+P3-8	P3	1814	relevant
+P3-9	P3	1490	relevant
+P3-10	P3	1535	relevant
+P3-11	P3	1487	relevant
+P4-1	P4	1730	not relevant
+P4-2	P4	1814	not relevant
+P5-1	P5	1310	relevant
+P5-2	P5	1772	relevant
+P5-3	P5	1682	relevant
+P5-4	P5	1493	not relevant
+P5-5	P5	838	not relevant
+P5-6	P5	1447	relevant
+P5-7	P5	1479	not relevant
+P5-8	P5	1044	relevant
+P5-9	P5	1252	relevant
+P5-10	P5	947	not relevant
+P5-11	P5	1016	not relevant
+P5-12	P5	1279	relevant
+P5-13	P5	700	not relevant
+P5-14	P5	1571	relevant
+P5-15	P5	1187	relevant
+P5-16	P5	866	relevant
+P5-17	P5	1563	relevant
+P5-18	P5	1308	relevant
+P5-19	P5	751	relevant
+P5-20	P5	719	relevant
+P5-21	P5	1298	relevant
+P5-22	P5	1138	relevant
+P5-23	P5	734	relevant
+P5-24	P5	1196	relevant
+P5-25	P5	1603	relevant
+P5-26	P5	678	relevant
+P5-27	P5	999	not relevant
+P5-28	P5	1407	relevant
+P5-29	P5	916	not relevant
+P5-30	P5	1577	relevant
+P5-31	P5	1164	relevant
+P5-32	P5	701	relevant
+P5-33	P5	1108	not relevant
+P5-34	P5	750	relevant
+P5-35	P5	1504	relevant
+P5-36	P5	1414	not relevant
+P5-37	P5	760	relevant
+P5-38	P5	1534	not relevant
+P5-39	P5	1152	not relevant
+P5-40	P5	948	not relevant
+P5-41	P5	850	relevant
+P5-42	P5	744	relevant
+P5-43	P5	1484	not relevant
+P5-44	P5	971	relevant
+P5-45	P5	1145	relevant
+P5-46	P5	615	relevant
+P5-47	P5	1453	relevant
+P5-48	P5	1724	relevant
+P5-49	P5	1037	not relevant
+P5-50	P5	867	relevant
+P5-51	P5	774	relevant
+P5-52	P5	1141	not relevant
+P5-53	P5	1393	relevant
+P5-54	P5	609	relevant
+P5-55	P5	748	not relevant
+P5-56	P5	1635	relevant
+P5-57	P5	1727	relevant
+P5-58	P5	1673	not relevant
+P5-59	P5	1216	relevant
+P5-60	P5	763	relevant
+P5-61	P5	1400	relevant
+P5-62	P5	722	not relevant
+P5-63	P5	968	relevant
+P5-64	P5	1248	relevant
+P5-65	P5	1499	relevant
+P5-66	P5	1751	not relevant
+P5-67	P5	864	not relevant
+P5-68	P5	731	relevant
+P5-69	P5	1813	relevant
+P5-70	P5	1701	relevant

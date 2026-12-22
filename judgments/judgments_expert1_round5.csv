@@ -1,0 +1,194 @@
+pattern,incident_id,relevant
+P1,514,not relevant
+P1,339,not relevant
+P1,714,not relevant
+P1,639,not relevant
+P1,569,relevant
+P1,590,not relevant
+P1,1491,relevant
+P1,482,not relevant
+P1,1156,not relevant
+P1,597,not relevant
+P1,474,relevant
+P1,636,not relevant
+P1,1267,not relevant
+P1,915,not relevant
+P1,1569,relevant
+P1,1645,not relevant
+P1,1507,not relevant
+P1,138,not relevant
+P1,402,relevant
+P1,505,relevant
+P1,413,not relevant
+P1,456,relevant
+P1,845,relevant
+P1,539,relevant
+P1,1054,not relevant
+P1,1234,not relevant
+P1,843,not relevant
+P1,302,not relevant
+P1,677,relevant
+P1,937,not relevant
+P2,951,not relevant
+P2,1791,not relevant
+P2,719,relevant
+P2,464,relevant
+P2,539,not relevant
+P2,1209,not relevant
+P2,1693,not relevant
+P2,1267,not relevant
+P2,1156,not relevant
+P2,1040,not relevant
+P2,609,relevant
+P2,1507,not relevant
+P2,623,relevant
+P2,1041,not relevant
+P2,1277,not relevant
+P2,1200,not relevant
+P2,586,not relevant
+P2,590,not relevant
+P2,313,relevant
+P2,506,relevant
+P2,1645,relevant
+P2,548,relevant
+P2,507,relevant
+P2,975,not relevant
+P2,1192,not relevant
+P2,1659,relevant
+P2,513,not relevant
+P2,826,not relevant
+P2,597,not relevant
+P2,138,not relevant
+P2,467,relevant
+P2,266,not relevant
+P2,622,relevant
+P2,748,relevant
+P2,843,relevant
+P2,1498,not relevant
+P2,482,not relevant
+P2,1054,not relevant
+P2,1580,not relevant
+P2,1072,relevant
+P2,470,relevant
+P3,657,not relevant
+P3,482,not relevant
+P3,360,not relevant
+P3,636,not relevant
+P3,773,not relevant
+P3,1054,not relevant
+P3,1382,not relevant
+P3,1156,not relevant
+P3,413,not relevant
+P3,1645,not relevant
+P3,915,not relevant
+P3,514,not relevant
+P3,195,not relevant
+P3,1040,relevant
+P3,590,not relevant
+P3,1212,relevant
+P3,1796,not relevant
+P3,639,not relevant
+P3,714,not relevant
+P3,845,relevant
+P3,1507,not relevant
+P3,1267,not relevant
+P3,402,not relevant
+P3,597,not relevant
+P3,705,not relevant
+P3,937,not relevant
+P3,1176,not relevant
+P3,1209,relevant
+P3,138,not relevant
+P3,1234,not relevant
+P3,456,relevant
+P3,843,not relevant
+P3,505,relevant
+P4,597,not relevant
+P4,1671,not relevant
+P4,1382,relevant
+P4,1453,relevant
+P4,464,relevant
+P4,559,not relevant
+P4,1192,not relevant
+P4,826,not relevant
+P4,1498,not relevant
+P4,420,relevant
+P4,352,relevant
+P4,1040,not relevant
+P4,524,not relevant
+P4,900,not relevant
+P4,897,not relevant
+P4,744,relevant
+P4,1267,not relevant
+P4,915,relevant
+P4,1742,not relevant
+P4,714,relevant
+P4,1180,not relevant
+P4,793,not relevant
+P4,639,not relevant
+P4,138,not relevant
+P4,937,not relevant
+P4,975,not relevant
+P4,1209,not relevant
+P4,1783,not relevant
+P4,1507,not relevant
+P4,1277,not relevant
+P4,838,relevant
+P4,1156,not relevant
+P4,1469,not relevant
+P4,807,relevant
+P4,562,not relevant
+P4,1041,not relevant
+P4,539,not relevant
+P4,1200,not relevant
+P4,731,relevant
+P4,863,not relevant
+P5,1193,relevant
+P5,1205,relevant
+P5,1267,not relevant
+P5,856,not relevant
+P5,1213,not relevant
+P5,597,not relevant
+P5,443,not relevant
+P5,714,not relevant
+P5,770,relevant
+P5,1746,not relevant
+P5,1041,not relevant
+P5,1740,not relevant
+P5,915,relevant
+P5,1692,not relevant
+P5,937,not relevant
+P5,863,not relevant
+P5,1074,relevant
+P5,1498,not relevant
+P5,1209,not relevant
+P5,539,not relevant
+P5,1009,relevant
+P5,712,relevant
+P5,1234,not relevant
+P5,623,relevant
+P5,998,relevant
+P5,1156,not relevant
+P5,852,relevant
+P5,452,relevant
+P5,1645,relevant
+P5,1277,not relevant
+P5,614,relevant
+P5,1084,relevant
+P5,1200,not relevant
+P5,1247,relevant
+P5,951,not relevant
+P5,1507,not relevant
+P5,1192,not relevant
+P5,1040,not relevant
+P5,1099,relevant
+P5,975,not relevant
+P5,1072,relevant
+P5,900,not relevant
+P5,826,not relevant
+P5,709,relevant
+P5,138,not relevant
+P5,1809,relevant
+P5,302,not relevant
+P5,1309,relevant
+P5,639,not relevant
