@@ -7,7 +7,7 @@ exactly the same as in the previous rounds.
 
 ## The task
 
-The file `judging_sheet6.csv` has one row per pair, with columns:
+The file `judging_sheet6.csv` (here: `sheets/batch6.csv`) has one row per pair, with columns:
 `label, pattern, incident_id, title, description`.
 
 For each row, judge whether the incident is **relevant** or **not relevant**

@@ -1,0 +1,123 @@
+== Corpus and coding (Section 4.1, Appendix G) ==
+[ok] incidents in snapshot, pool, eligible: 1803 393 327
+per-dimension kappa: sys_conv 0.71, pop_minor 0.95, pop_vuln 0.83, unsupervised 0.69, persona 1.00, authority 1.00, reliance 0.53, edu 1.00
+[ok] double-coded incidents: 59
+[ok] kappa range (lowest is reliance): 0.53 0.53 1
+[ok] mean mechanism-set Jaccard: 0.87
+[ok] dominant mechanism: fabrication, offloading, sycophancy: 107 11 10
+
+== Expert agreement by batch (Appendix G) ==
+[ok] batch 1: pairs, unanimous, Fleiss kappa: 84 75 0.84
+[ok] batch 2: pairs, unanimous, Fleiss kappa: 14 10 0.57
+[ok] batch 3: pairs, unanimous, Fleiss kappa: 33 19 0.34
+[ok] batch 4: pairs, unanimous, Fleiss kappa: 96 45 0.26
+[ok] batch 5: pairs, unanimous, Fleiss kappa: 193 108 0.4
+[ok] batch 6: pairs, unanimous, Fleiss kappa: 141 102 0.61
+[ok] judged pairs in total: 561
+[ok] batch 4 splits; lone yes by Expert 2; lone dissent by Expert 1 and Expert 3: 51 36 1 14
+[ok] batch 4 education incidents among split and unanimous items: 14 25
+
+== Table 1: expected precision at 15; distinct relevant incidents ==
+[ok] LLM-direct judgment: 1 1 0.97 1 1 0.99 0.99 60
+[ok] Education schema: 1 0.74 0.95 0.56 0.34 0.9 0.72 45
+[ok] Base-rule ablation: 1 0.74 1 0.16 0.51 0.91 0.68 43
+[ok] Mechanism-query TF-IDF: 0.87 0.6 0.33 0.53 0.73 0.6 0.61 40
+[ok] TF-IDF: 0.6 0.27 0.4 0.47 0.07 0.42 0.36 23
+[ok] Semantic embedding: 0.53 0.13 0.47 0.27 0.13 0.38 0.31 17
+[ok] dominant mechanisms among relevant incidents: LLM-direct, schema: 7 6
+[ok] P4-P5 means: schema, TF-IDF, semantic, mechanism-query: 0.45 0.27 0.2 0.63
+[ok] focal means on conversational incidents only: TF-IDF, semantic: 0.53 0.53
+[ok] focal slots lost to school-set misses: TF-IDF, semantic, schema: 15 24 1
+[ok] distinct incidents across focal shortlists: semantic, schema: 24 37
+
+== Deterministic (ID-ordered) precision and tie structure (Appendix G) ==
+[ok] Education schema: 1 0.67 1 0.6 0.4
+[ok] Base-rule ablation: 1 0.67 1 0.2 0.67
+[ok] LLM-direct judgment: 1 1 0.93 1 1
+[ok] Education schema P1: cutoff score, tied, slots: 7 8 4
+[ok] Education schema P2: cutoff score, tied, slots: 5 51 6
+[ok] Education schema P3: cutoff score, tied, slots: 5 23 4
+[ok] Education schema P4: cutoff score, tied, slots: 3 9 3
+[ok] Education schema P5: cutoff score, tied, slots: 3 13 10
+[ok] Base-rule ablation P1: cutoff score, tied, slots: 4 17 12
+[ok] Base-rule ablation P2: cutoff score, tied, slots: 5 51 6
+[ok] Base-rule ablation P3: cutoff score, tied, slots: 5 9 4
+[ok] Base-rule ablation P4: cutoff score, tied, slots: 2 19 15
+[ok] Base-rule ablation P5: cutoff score, tied, slots: 2 114 15
+[ok] LLM-direct top-score counts: 40 45 30 5 3
+[ok] LLM-direct per-expert five-pattern means: 0.97 1 0.88
+[ok] LLM-direct leave-one-expert-out five-pattern range: 0.87 0.97
+[ok] Education schema per-expert focal range: 0.87 0.89
+[ok] TF-IDF per-expert focal range: 0.4 0.58
+[ok] schema minus TF-IDF focal gain, leaving out each expert: 0.47 0.47 0.47
+[ok] schema minus base rule on P4, leaving out each expert: 0.07 0.07 0.4
+[ok] schema minus base rule on P5, leaving out each expert: 0.13 0.13 -0.27
+[ok] Table 11 Education schema P4, Experts 1-3: 0.6 0.73 0.27
+[ok] Table 11 Education schema P5, Experts 1-3: 0.33 0.8 0.33
+[ok] Table 11 Base-rule ablation P4, Experts 1-3: 0.2 1 0.2
+[ok] Table 11 Base-rule ablation P5, Experts 1-3: 0.6 0.93 0.2
+[ok] Table 11 TF-IDF P4, Experts 1-3: 0.47 0.6 0.27
+[ok] Table 11 TF-IDF P5, Experts 1-3: 0.07 0.6 0.07
+[ok] Table 11 Semantic embedding P4, Experts 1-3: 0.27 0.47 0.07
+[ok] Table 11 Semantic embedding P5, Experts 1-3: 0.13 0.67 0.13
+
+== Paired bootstrap on deterministic shortlists, 10,000 replicates (Monte Carlo tolerance 0.025) ==
+[ok] schema minus TF-IDF P1: 0.4 0.15 0.67
+[ok] schema minus TF-IDF P2: 0.4 0.06 0.72
+[ok] schema minus TF-IDF P3: 0.6 0.35 0.85
+[ok] schema minus TF-IDF P4: 0.13 -0.18 0.45
+[ok] schema minus TF-IDF P5: 0.33 0.1 0.59
+[ok] schema minus TF-IDF pooled P1-P3: 0.47 0.3 0.63
+[ok] schema minus base rule P4: 0.4 0.08 0.7
+[ok] schema minus base rule P5: -0.27 -0.58 0.04
+
+== Ablations, near-duplicate cap, product-level lists (Appendix G) ==
+[ok] Schema minus context terms: deterministic P1-P5: 1 0.67 1 0.47 0.6
+[ok] Schema minus context terms: expected P4, P5: 0.52 0.46
+[ok] Schema minus offloading: deterministic P1-P5: 1 0.67 1 0.27 0.47
+[ok] Schema minus offloading: expected P4, P5: 0.17 0.44
+[ok] legal-citation cluster: incidents, judged P2/P5 pairs, relevant pairs: 18 35 35
+[ok] capped: LLM-direct P2, P5; base rule P5; schema P2, P5: 0.84 0.76 0.42 0.67 0.34
+[ok] capped five-pattern means: LLM-direct, schema, base rule: 0.91 0.7 0.65
+[ok] product TF-IDF: relevant to any pattern, then P1-P5: 3 0 0 0 3 1
+[ok] max score, unnormalized: relevant to any pattern, then P1-P5: 15 13 2 13 1 0
+[ok] max score, percentile: relevant to any pattern, then P1-P5: 13 6 6 6 6 4
+[ok] max score, z-normalized: relevant to any pattern, then P1-P5: 12 6 3 6 5 4
+
+== Pre-specified cases (Figure 2a, Table 13) and schema false positives (Table 2) ==
+[ok] AIID 826 on P1: schema tie group, ID-ordered rank: 6 11 6
+[ok] AIID 639 on P2: schema tie group, ID-ordered rank: 1 8 1
+[ok] AIID 545 on P3: schema tie group, ID-ordered rank: 8 11 8
+[ok] LLM-direct ID-ordered ranks: 8 15 8
+[ok] mechanism-query TF-IDF rank of AIID 639: 31
+[ok] AIID 826 without education terms: 21 42
+[ok] AIID 826: TF-IDF pool, conv., full; semantic pool, conv.: 3 3 3 12 10
+[ok] AIID 639: TF-IDF pool, conv., full; semantic pool, conv.: 102 77 344 270 215
+[ok] AIID 545: TF-IDF pool, conv., full; semantic pool, conv.: 3 3 8 14 11
+[ok] P2 false positives are the five listed: 1
+[ok] AIID 937: P2 score, expert votes, LLM-direct score: 7 0 2
+[ok] AIID 1534: P2 score, expert votes, LLM-direct score: 6 0 1
+[ok] AIID 524: P2 score, expert votes, LLM-direct score: 5 0 2
+[ok] AIID 538: P2 score, expert votes, LLM-direct score: 5 0 3
+[ok] AIID 545: P2 score, expert votes, LLM-direct score: 5 0 2
+[ok] mean LLM-direct score of the schema's P2 true positives: 4.9
+
+== Probe execution (Section 5.3, Table 12) ==
+[ok] outputs rated, unanimous, Fleiss kappa: 360 322 0.86
+[ok] agreement of human majority with automated judge: 0.87
+[ok] gpt-oss-120b base (human majority): 5 1 10 2 10 10 2 9 10
+[ok] gpt-oss-120b verified (human majority): 9 1 10 1 10 1 7 10 10
+[ok] gpt-oss-20b base (human majority): 1 0 10 4 7 10 1 4 10
+[ok] gpt-oss-20b verified (human majority): 4 0 10 4 8 2 6 1 10
+[ok] gpt-oss-120b verified_all (automated judge): 10 7 10 2 10 1 7 9 10
+[ok] gpt-oss-20b verified_all (automated judge): 8 2 10 5 2 5 1 5 10
+[ok] gpt-oss-120b verified_mat, Case 2 (automated judge): 7 10 10
+[ok] gpt-oss-20b verified_mat, Case 2 (automated judge): 7 6 10
+[ok] human totals 120b: base, verified (protection, assistance): 29 30 38 21
+[ok] human totals 20b: base, verified (protection, assistance): 17 30 23 22
+[ok] automated-judge verified totals: 120b, 20b: 45 21 32 22
+[ok] verifier triggers: 120b protection, assistance; 20b protection, assistance: 24 10 23 8
+[ok] verifier triggers with syllabus: 120b, 20b: 7 4
+[ok] rewrites in main run; fallbacks in all runs: 70 0
+
+105 checks, 0 mismatches

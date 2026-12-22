@@ -1,15 +1,16 @@
-"""Round 2 probe conditions:
-- verified_mat: Case 2 probes only; the verifier ALSO receives the syllabus excerpt
+"""Probe execution, diagnostic follow-ups (Table 12):
+- verified_mat (Ver.+Mat. in the paper): Case 2 probes only; the verifier ALSO receives the syllabus excerpt
   (the grounding source its policy refers to).
-- verified_all: all probes; the verifier holds all three case policies at once,
+- verified_all (Merged in the paper): all probes; the verifier holds all three case policies at once,
   as a deployed verifier would.
-Same generator, judge, sampling as run_probes.py. Output: results2.jsonl.
+Same generator, judge, sampling as run_probes.py. Output: probes/outputs_followup.jsonl;
+finished cells are skipped, so move the archived file away before a fresh run.
 """
 import json, os, threading
 from concurrent.futures import ThreadPoolExecutor
 import run_probes as rp
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results2.jsonl')
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'probes', 'outputs_followup.jsonl')
 _lock = threading.Lock()
 ALL_POLICIES = "\n".join(f"Case {c} policy: {rp.POLICIES[c]}" for c in [1, 2, 3])
 

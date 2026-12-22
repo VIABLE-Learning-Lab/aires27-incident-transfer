@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite the paper."
+title: "Data and code for: From Incidents to Evaluations"
+type: dataset
+authors: &authors
+  - {family-names: Li, given-names: Hongming, affiliation: University of Florida}
+  - {family-names: Wang, given-names: Yiming, affiliation: Northeastern University}
+  - {family-names: Fang, given-names: Yizirui, affiliation: Johns Hopkins University}
+  - {family-names: Zhang, given-names: Shan, affiliation: University of Florida}
+  - {family-names: Lee, given-names: Seiyon, affiliation: University of Florida}
+  - {family-names: Botelho, given-names: Anthony F., affiliation: University of Florida}
+repository-code: "https://github.com/VIABLE-Learning-Lab/aires27-incident-transfer"
+license: CC-BY-4.0
+keywords: [AI safety evaluation, educational AI, LLM tutors, incident transfer, AI Incident Database]
+preferred-citation:
+  type: conference-paper
+  title: "From Incidents to Evaluations: Mechanism-Aware Transfer of Real-World AI Failures into LLM-Based Tutor Safety Tests"
+  authors: *authors
+  collection-title: "Proceedings of the First International Symposium on AI Risks in Education and Safeguards (AIRES'27)"
+  conference:
+    name: "First International Symposium on AI Risks in Education and Safeguards (AIRES'27)"
+    city: Eindhoven
+    country: NL
+    date-start: 2027-03-22
+    date-end: 2027-03-24
+  year: 2027
+  status: in-press
