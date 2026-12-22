@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Draw the three main-text figures from the archived data.
 
 Usage (from the archive root):  python code/make_figures.py [output_dir]

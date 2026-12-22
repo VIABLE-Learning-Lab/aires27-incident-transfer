@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Recompute the numbers reported in the paper and check each against its reported value.
 
 Usage: python3 code/reproduce.py

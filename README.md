@@ -30,7 +30,7 @@ python3 code/build_workbook.py         # the judgments as an Excel workbook
 
 | In the paper | Data | Code |
 |---|---|---|
-| Corpus, schema coding, coding reliability (4.1) | `data/` | `reproduce.py` |
+| Corpus, schema coding, coding reliability (4.1) | `data/`, `prompts/` | `reproduce.py` |
 | Expert agreement (4.2, Appendix G) | `judgments/judgments.csv` | `reproduce.py` |
 | Table 1, Figure 2, Tables 11 and 13 | `data/rankings.csv`, `llm_direct/scores.csv`, `judgments/judgments.csv` | `reproduce.py`, `make_figures.py` |
 | Table 2 (schema false positives) | `data/codings.csv`, `judgments/judgments.csv` | `reproduce.py` |
@@ -59,6 +59,7 @@ judgments/
   batch2-3_sources.csv       which ranking variant surfaced each pair in batches 2 and 3
 llm_direct/
   scores.csv                 LLM-direct relevance scores (1-5), 393 incidents x 5 patterns
+prompts/                     instructions given to the LLM coder and the LLM-direct ranker
 probes/
   outputs_main.jsonl         main run: 360 outputs with draft, released reply, and automated verdict
   outputs_followup.jsonl     diagnostic follow-ups: 240 outputs, automated verdict only
@@ -97,8 +98,7 @@ python3 code/run_probes.py
 
 ## What is not included
 
-- The prompts sent to the LLM coder and the LLM-direct ranker (Muse Spark 1.3). Their outputs are in `data/codings.csv` and `llm_direct/scores.csv`; the definitions they applied are in `data/CODEBOOK.md` and `judgments/instructions_batch6.md`.
-- The scripts that selected the study pool and computed the `all-MiniLM-L6-v2` embedding ranks. The resulting pool and ranks are provided.
+The scripts that selected the study pool and computed the `all-MiniLM-L6-v2` embedding ranks. The resulting pool and ranks are provided.
 
 ## Citation
 
@@ -117,7 +117,8 @@ If you use the incident data, please also cite the AI Incident Database (McGrego
 ## Licenses
 
 - **Incident text: CC BY-SA 4.0.** Incident titles and descriptions come from the [AI Incident Database](https://incidentdatabase.ai), snapshot `backup-20261109100729` (9 November 2026). This covers `data/incidents.csv`, `data/pool.csv`, `judgments/sheets/`, and the titles in `results/expert_judgments_workbook.xlsx`. See [`data/LICENSE-AIID.txt`](data/LICENSE-AIID.txt).
-- **Everything else: CC BY 4.0.** This covers the codings, judgments, model outputs, and code. See [`LICENSE`](LICENSE).
+- **Code: MIT.** This covers everything in `code/`. See [`LICENSE-CODE`](LICENSE-CODE).
+- **Everything else: CC BY 4.0.** This covers the codings, judgments, prompts, and model outputs. See [`LICENSE`](LICENSE).
 
 ## Contact
 

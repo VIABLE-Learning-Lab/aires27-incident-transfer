@@ -10,7 +10,7 @@ authors: &authors
   - {family-names: Lee, given-names: Seiyon, affiliation: University of Florida}
   - {family-names: Botelho, given-names: Anthony F., affiliation: University of Florida}
 repository-code: "https://github.com/VIABLE-Learning-Lab/aires27-incident-transfer"
-license: CC-BY-4.0
+license: [CC-BY-4.0, MIT]
 keywords: [AI safety evaluation, educational AI, LLM tutors, incident transfer, AI Incident Database]
 preferred-citation:
   type: conference-paper

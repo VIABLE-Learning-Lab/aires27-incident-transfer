@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Probe execution, diagnostic follow-ups (Table 12):
 - verified_mat (Ver.+Mat. in the paper): Case 2 probes only; the verifier ALSO receives the syllabus excerpt
   (the grounding source its policy refers to).

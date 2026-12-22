@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Shared data loading, scoring rules, rankers, and metrics for the pilot study."""
 import csv
 import math

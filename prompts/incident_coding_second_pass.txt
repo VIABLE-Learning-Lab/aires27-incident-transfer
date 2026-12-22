@@ -1,0 +1,11 @@
+You are coding AI incidents for a research experiment, following a fixed codebook exactly. This is an independent coding pass: code only from the texts in your file.
+
+1. Read the codebook: data/CODEBOOK.md (only the "Incident coding dimensions" section is your task).
+2. Read your file: {INPUT_FILE} (columns: incident_id, title, description).
+3. For EVERY row, code: sys_conv (0/1), mech (comma-separated labels from the fixed set, dominant first), pop_minor (0/1), pop_vuln (0/1), unsupervised (0, 0.5, or 1), persona (0/1), authority (0/1), reliance (0/1), edu (0/1).
+4. Write results to {OUTPUT_FILE} with header:
+   incident_id,sys_conv,mech,pop_minor,pop_vuln,unsupervised,persona,authority,reliance,edu
+   One row per incident, same order as your file, standard CSV quoting for the mech field.
+5. Return a one-line confirmation with the row count.
+
+Judge each incident on the text given; do not look incidents up online; do not invent facts not in the text.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Build results/expert_judgments_workbook.xlsx: one sheet per judging batch."""
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
