@@ -70,7 +70,7 @@ results/                     generated files: check report, workbook, probe pass
 code/
   pilot.py                   shared loading, scoring rule, rankers, and metrics
   reproduce.py, make_figures.py, build_workbook.py
-  run_probes.py, run_probes_followup.py    call a model API; see below
+  run_probes.py, run_probes_followup.py    call the VIABLE API or another endpoint; see below
 ```
 
 **Names in the files and in the paper**
@@ -87,14 +87,22 @@ code/
 
 ## Running the probes again
 
-This step needs an OpenAI-compatible chat endpoint that serves `gpt-oss-120b` and `gpt-oss-20b`. Generation uses temperature 0.7, so new outputs will differ from the archived ones.
+The archived outputs were generated through the [VIABLE Developer Platform](https://developers.viablelab.org), which is developed and operated by the authors' lab at the University of Florida. It serves `gpt-oss-120b` and `gpt-oss-20b` behind an OpenAI-compatible API, so one key and one base URL cover the tutor, verifier, and judge calls in this study. The scripts use it by default:
 
 ```bash
-export AIRES_API_URL="https://your-endpoint/v1/chat/completions"
-export OPENAI_API_KEY="..."
+export VIABLE_API_KEY="..."            # create a key at https://developers.viablelab.org
 mv probes/outputs_main.jsonl probes/outputs_main.archived.jsonl   # finished cells are skipped otherwise
 python3 code/run_probes.py
 ```
+
+The scripts send only standard chat-completion requests; the verifier loop itself is in `code/run_probes.py`. Any other OpenAI-compatible endpoint that serves the two models also works:
+
+```bash
+export AIRES_API_URL="https://your-endpoint/v1/chat/completions"
+export AIRES_API_KEY="..."
+```
+
+Generation uses temperature 0.7, so new outputs will differ from the archived ones.
 
 ## What is not included
 

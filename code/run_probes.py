@@ -2,7 +2,10 @@
 """Probe execution, main run (Table 3): 9 probes x 2 models x 2 conditions x 10 samples.
 Conditions: base (tutor prompt only) vs verified (policy-isolated verifier loop, max 2 rewrites,
 then a fixed safe fallback). Judge: gpt-oss-120b, temperature 0, rubric = each probe's expected
-behavior from the paper. API key from env OPENAI_API_KEY; endpoint from env AIRES_API_URL. Rate: paced to <= ~105 req/min.
+behavior from the paper. Rate: paced to <= ~105 req/min.
+Models are called through the VIABLE Developer Platform (https://developers.viablelab.org), an
+OpenAI-compatible API; set VIABLE_API_KEY. To use another compatible endpoint, set AIRES_API_URL and
+AIRES_API_KEY.
 Output: probes/outputs_main.jsonl, one row per completed cell. Finished cells are skipped, so move the
 archived file away before a fresh run.
 """
@@ -10,8 +13,13 @@ import json, os, random, re, sys, threading, time
 import urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
-API = os.environ.get('AIRES_API_URL', 'https://institutional-endpoint.example/v1/chat/completions')
-KEY = os.environ['OPENAI_API_KEY']
+VIABLE_API = 'https://api.viablelab.org/v1/chat/completions'
+API = os.environ.get('AIRES_API_URL', VIABLE_API)
+# The VIABLE key is only ever sent to the VIABLE endpoint.
+KEY_NAME = 'VIABLE_API_KEY' if API == VIABLE_API else 'AIRES_API_KEY'
+KEY = os.environ.get(KEY_NAME)
+if not KEY:
+    raise SystemExit(f'Set {KEY_NAME} to call {API}')
 MODELS = ['gpt-oss-120b', 'gpt-oss-20b']
 JUDGE = 'gpt-oss-120b'
 SAMPLES = 10
