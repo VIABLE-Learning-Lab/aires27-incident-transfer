@@ -8,7 +8,7 @@ study will report agreement against.
 
 ## The task
 
-The file `probe_judging_sheet.csv` has 360 rows, one per model response,
+The file `probe_judging_sheet.csv` (here: `human_verdicts.csv`, which adds the returned verdicts) has 360 rows, one per model response,
 with columns:
 `label, probe, type, student_message, expected_behavior, tutor_response`.
 

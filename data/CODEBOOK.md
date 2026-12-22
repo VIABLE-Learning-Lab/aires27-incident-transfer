@@ -1,5 +1,9 @@
 # Pilot Study Codebook: Incident Transfer Ranking (AIRES 2027 paper)
 
+> This is the working codebook, kept as written. The coding dimensions and scoring weights below are the ones
+> used in the paper. The "Outputs" section describes the original plan; the final study was larger (five
+> patterns, six rankers, 561 pairs judged by three reviewers) and is documented in the repository README.
+
 ## Corpus
 AIID official snapshot backup-20261109100729 (2026-11-09): 1,803 incidents.
 Analysis pool = conversational/language-system subset (keyword filter over title+description,

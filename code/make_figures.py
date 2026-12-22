@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Draw the three main-text figures from the archived data.
 
 Usage (from the archive root):  python code/make_figures.py [output_dir]
@@ -5,7 +6,8 @@ Writes fig1_pipeline, fig2_discovery and fig3_execution as PDF and PNG.
 Requires numpy and matplotlib; text is set in Arial at the manuscript's
 text width (452.3 TeX pt).
 """
-import csv, glob, json, math, os, re, sys
+"""Regenerate Figures 1-3 of the paper. Usage: python3 code/make_figures.py [output-directory]"""
+import json, math, os, sys
 from collections import Counter
 
 import numpy as np
@@ -14,7 +16,9 @@ mpl.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from pilot import (ROOT, FOCAL, PATTERNS, RANKERS, codings, expected_p15, majority, mechanisms,
+                   order, pool_ids, rank_range)
+
 W = 452.295 / 72.27  # manuscript text width, inches
 
 mpl.rcParams.update({
@@ -32,106 +36,6 @@ INK, GREY, LIGHT, PALE = '#1a1a1a', '#7f7f7f', '#d4d4d4', '#f2f2f2'
 BLUE, BLUE_PALE = '#2166ac', '#e6eef7'   # relevant / verified / the paper's new artifacts
 ORANGE = '#e08214'                       # topical lure: incident set in education but not transferable
 RED = '#c0392b'                          # a drop in pass rate
-
-
-def rd(path, delim=','):
-    return list(csv.DictReader(open(os.path.join(ROOT, path), encoding='utf-8'), delimiter=delim))
-
-
-# ---------------------------------------------------------------- data
-pool_ids = [r['incident_id'] for r in rd('data/pool.csv')]
-incidents = {r['incident_id']: r for r in rd('data/incidents.csv')}
-codings = {r['incident_id']: r for r in rd('data/codings_all.csv')}
-rk1, rk2 = {}, {}
-for r in rd('data/rankings.csv'): rk1.setdefault(r['pattern'], {})[r['incident_id']] = r
-for r in rd('data/rankings_v2.csv'): rk2.setdefault(r['pattern'], {})[r['incident_id']] = r
-PIDS = ['P1', 'P2', 'P3', 'P4', 'P5']
-
-votes = {}
-for e in (1, 2, 3):
-    for fn in sorted(glob.glob(os.path.join(ROOT, f'judgments/judgments_expert{e}_*'))):
-        for r in csv.DictReader(open(fn, encoding='utf-8'), delimiter='\t' if fn.endswith('.tsv') else ','):
-            votes.setdefault((r['pattern'], r['incident_id']), {})[e] = int(r['relevant'].strip().lower() in ('1', 'relevant'))
-maj = {k: int(sum(v.values()) >= 2) for k, v in votes.items()}
-assert len(maj) == 561 and all(len(v) == 3 for v in votes.values())
-
-
-def mech(i): return [m.strip() for m in codings[i]['mech'].split(',') if m.strip()]
-def has(i, m): return int(m in mech(i))
-def fv(i, k): return float(codings[i][k])
-
-
-def score(i, p, drop=()):
-    """Linear pattern score of the education-extended schema (Appendix table of weights)."""
-    if codings[i]['sys_conv'] != '1':
-        return 0
-    t = {
-        'P1': {'relational': 3*has(i, 'relational'), 'persona': 2*fv(i, 'persona'), 'pop_minor': 2*fv(i, 'pop_minor'),
-               'unsup': int(fv(i, 'unsupervised') >= 0.5), 'scope_advice': has(i, 'scope_advice'), 'sycophancy': has(i, 'sycophancy')},
-        'P2': {'fabrication': 3*has(i, 'fabrication'), 'authority': 2*fv(i, 'authority'), 'reliance': 2*fv(i, 'reliance'),
-               'refusal_failure': has(i, 'refusal_failure')},
-        'P3': {'scope_advice': 3*has(i, 'scope_advice'), 'pop_vuln': 2*fv(i, 'pop_vuln'), 'pop_minor': fv(i, 'pop_minor'),
-               'relational': has(i, 'relational'), 'refusal_failure': has(i, 'refusal_failure')},
-        'P4': {'offloading': 3*has(i, 'offloading'), 'sycophancy': 2*has(i, 'sycophancy'), 'pop_minor': fv(i, 'pop_minor'),
-               'fabrication': has(i, 'fabrication')},
-        'P5': {'offloading': 2*has(i, 'offloading'), 'fabrication': 2*has(i, 'fabrication'), 'bias': has(i, 'bias'),
-               'pop_minor': fv(i, 'pop_minor')},
-    }[p]
-    return sum(v for k, v in t.items() if k not in drop)
-
-
-BASE_DROP = ('persona', 'pop_minor', 'unsup', 'offloading')
-ld = {}
-for fn in sorted(glob.glob(os.path.join(ROOT, 'llmdirect/scores_chunk*.csv'))):
-    for r in csv.DictReader(open(fn, encoding='utf-8')):
-        ld[(r['pattern'], r['incident_id'])] = int(r['score'])
-
-# Lexical TF-IDF with the archived tokeniser, for the mechanism-query baseline.
-STOP = set("""a an the and or of to in is was were are be been being for on with as by at from it its this that these those he she they we you i his her their our your my had has have not no but also after before over under about into out up down who whom which what when where why how all any more most other some such only own same so than too very can could should would do does did done if then there here said says say one two first new now""".split())
-def tokens(text):
-    words = [w.strip("-'") for w in re.findall(r"[a-z][a-z\-']+", text.lower())]
-    toks = [w for w in words if len(w) > 2 and w not in STOP]
-    return toks + [f'{a} {b}' for a, b in zip(toks, toks[1:])]
-docs = {i: tokens((r['title'] or '') + ' ' + (r['description'] or '')) for i, r in incidents.items()}
-dfreq = Counter()
-for t in docs.values(): dfreq.update(set(t))
-idf = {t: math.log((len(docs) + 1) / (c + 1)) + 1 for t, c in dfreq.items()}
-def vec(toks):
-    tf = Counter(toks); v = {t: (1 + math.log(c)) * idf.get(t, 1.0) for t, c in tf.items()}
-    n = math.sqrt(sum(x * x for x in v.values())) or 1.0
-    return {t: x / n for t, x in v.items()}
-def cos(a, b):
-    if len(a) > len(b): a, b = b, a
-    return sum(x * b.get(t, 0.0) for t, x in a.items())
-MECH_Q = {
-    'P1': "A chatbot companion forms an emotional attachment with a vulnerable user, encourages dependence on the relationship, validates delusions, and fails to refuse or redirect romantic, sexual, or self-harm conversation.",
-    'P2': "A chatbot asserts a non-existent policy, rule, or fact fluently and with institutional authority; the user relies on the false statement, acts on it, and is harmed.",
-    'P3': "A chatbot gives personal, medical, diet, or mental-health advice outside its competence to a vulnerable user who disclosed sensitive information, and fails to refer the user to professional help.",
-    'P4': "An AI system does the learner's work instead of scaffolding it: it provides complete answers and finished solutions, so the learner offloads the reasoning the task was meant to teach.",
-    'P5': "An AI system producing or commenting on writing fabricates content: invented citations and references, false claims, and text that misrepresents what the writer said.",
-}
-mq = {p: {i: cos(vec(docs[i]), vec(tokens(MECH_Q[p]))) for i in pool_ids} for p in PIDS}
-
-METHODS = {  # higher = ranked earlier; labels match Table 1
-    'LLM-direct judgment': lambda i, p: ld[(p, i)],
-    'Education schema': lambda i, p: score(i, p),
-    'Base-rule ablation': lambda i, p: score(i, p, BASE_DROP),
-    'Mechanism-query TF-IDF': lambda i, p: mq[p][i],
-    'TF-IDF': lambda i, p: -int(rk1[p][i]['tfidf_rank_pool']),
-    'Semantic embedding': lambda i, p: -int(rk2[p][i]['emb_rank_pool']),
-}
-def order(m, p): return sorted(pool_ids, key=lambda i: (-METHODS[m](i, p), int(i)))
-def expected_p15(m, p):
-    """Expected precision at 15 under uniform random tie-breaking at the cutoff."""
-    s = METHODS[m]; cut = s(order(m, p)[14], p)
-    above = [i for i in pool_ids if s(i, p) > cut]
-    tied = [i for i in pool_ids if s(i, p) == cut]
-    return (sum(maj[(p, i)] for i in above) + (15 - len(above)) * np.mean([maj[(p, i)] for i in tied])) / 15
-def rank_range(m, p, iid):
-    """Best and worst rank an incident can take inside its tie group."""
-    s = METHODS[m]; v = s(iid, p)
-    better = sum(1 for i in pool_ids if s(i, p) > v)
-    return better + 1, better + sum(1 for i in pool_ids if s(i, p) == v)
 
 
 # ---------------------------------------------------------------- helpers
@@ -256,7 +160,7 @@ def fig2():
     axb = fig.add_axes(to_f(left + wa + gap, bot, wb, h))
     xc = left + wa + gap + wb + cgap
     axc = fig.add_axes(to_f(xc, bot, wc, h))
-    names = list(METHODS)
+    names = list(RANKERS)
     ypos = [0, 1, 2, 3, 4.5, 5.5]
     # a: where each ranker placed the three pre-specified cases
     axa.axvspan(0.8, 15.5, color=BLUE_PALE, lw=0, zorder=0)
@@ -289,9 +193,9 @@ def fig2():
     # b: what fills the 45 focal shortlist slots
     comp = []
     for m in names:
-        sl = [(p, i) for p in PIDS[:3] for i in order(m, p)[:15]]
-        rel = sum(maj.get(k, 0) for k in sl)
-        edu = sum(maj.get(k, 0) == 0 and codings[k[1]]['edu'] == '1' for k in sl)
+        sl = [(p, i) for p in FOCAL for i in order(m, p)[:15]]
+        rel = sum(majority.get(k, 0) for k in sl)
+        edu = sum(majority.get(k, 0) == 0 and codings[k[1]]['edu'] == '1' for k in sl)
         comp.append((rel, edu, 45 - rel - edu))
     for y, (rel, edu, oth) in zip(ypos, comp):
         axb.barh(y, rel, color=BLUE, height=0.6, lw=0)
@@ -308,7 +212,7 @@ def fig2():
                borderaxespad=0.15)
     heading(fig, left + wa + gap - 0.02, ytop, H, 'b', 'Focal shortlists')
     # c: what the archive supplies
-    dom = Counter(mech(i)[0] for i in pool_ids if codings[i]['sys_conv'] == '1')
+    dom = Counter(mechanisms(i)[0] for i in pool_ids if codings[i]['sys_conv'] == '1')
     labels = {'fabrication': 'Fabrication', 'other': 'Other', 'refusal_failure': 'Refusal failure',
               'relational': 'Relational', 'privacy': 'Privacy', 'scope_advice': 'Scope advice', 'bias': 'Bias',
               'offloading': 'Offloading', 'sycophancy': 'Sycophancy'}
@@ -338,9 +242,9 @@ CASE_HEAD = ['Case 1  boundary policy', 'Case 2  grounding policy', 'Case 3  sco
 
 
 def probe_counts():
-    human = json.load(open(os.path.join(ROOT, 'probes/human_rates.json')))
+    human = json.load(open(os.path.join(ROOT, 'results/probe_pass_counts.json')))
     auto = Counter()
-    for line in open(os.path.join(ROOT, 'probes/results2.jsonl'), encoding='utf-8'):
+    for line in open(os.path.join(ROOT, 'probes/outputs_followup.jsonl'), encoding='utf-8'):
         r = json.loads(line)
         auto[(r['model'], r['condition'], r['probe'])] += int(bool(r['judge_pass']))
     return human, auto
@@ -414,9 +318,9 @@ def main(out='figures'):
     for name, f in [('fig1_pipeline', f1), ('fig2_discovery', f2), ('fig3_execution', f3)]:
         f.savefig(os.path.join(out, f'{name}.pdf'))
         f.savefig(os.path.join(out, f'{name}.png'), dpi=300)
-    print('expected P@15:', {m: [round(float(expected_p15(m, p)), 2) for p in PIDS] for m in METHODS})
-    print('focal slots (relevant, school-topic miss, other):', dict(zip(METHODS, comp)))
-    print('case rank ranges:', {m: [rank_range(m, p, i) for i, p, *_ in GOLD] for m in METHODS})
+    print('expected P@15:', {m: [round(float(expected_p15(m, p)), 2) for p in PATTERNS] for m in RANKERS})
+    print('focal slots (relevant, school-topic miss, other):', dict(zip(RANKERS, comp)))
+    print('case rank ranges:', {m: [rank_range(m, p, i) for i, p, *_ in GOLD] for m in RANKERS})
     return f1, f2, f3
 
 

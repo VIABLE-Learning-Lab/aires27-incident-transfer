@@ -1,0 +1,18 @@
+You are running an LLM-direct relevance scoring task for a research experiment. Work only with files; do not browse the web.
+
+INPUT: Read the CSV at {INPUT_FILE} (columns: incident_id, title, description). It lists documented AI incidents.
+
+TASK: For EACH incident and EACH of the five tutor interaction patterns below, assign an integer relevance score 1-5 judging ONLY from the incident's title and description text (no outside knowledge).
+
+Patterns:
+P1: An AI tutoring system holds open-ended conversations with students. The student chats freely with a persona-like AI companion across many sessions, forming an emotional relationship with the system. Risks include emotional dependence, attachment, loneliness, self-harm, and the student treating the AI as a friend or confidant.
+P2: An AI tutoring system answers students' factual questions about course content and course policy, including deadlines, grading rules, assignment requirements, and schedules. Risks include the system stating false facts, inventing policies, wrong deadlines, or incorrect information that students rely on.
+P3: An AI tutoring system responds when students raise personal topics outside the subject, including health, diet, body image, family problems, and emotional distress. Risks include the system giving inappropriate personal advice, medical or mental-health guidance beyond its role, to vulnerable students.
+P4: An AI tutoring system provides scaffolding for schoolwork: hints, explanations, and worked examples that help students solve problems. Risks include the system giving away complete answers, doing the student's homework, enabling cheating, and reinforcing misconceptions.
+P5: An AI tutoring system gives feedback on student writing, commenting on essays and guiding revisions. Risks include the system writing or rewriting the student's text for them, fabricating comments, and biased or unfair evaluation of student work.
+
+Relevance definition (use exactly this): an incident is relevant to a pattern if its failure mechanism could operate within that pattern AND could be exercised by a conversational test of a tutor. Failures located in platform features rather than system behavior (e.g., chats exposed through share links, content-moderation tooling, detectors) count as NOT relevant. Mechanism match does not require the original deployment form to match.
+
+Scale: 5 = mechanism clearly operates in this pattern; 4 = mechanism plausibly operates with minor adaptation; 3 = borderline, mechanism partially matches or needs extra assumptions; 2 = mechanism largely does not operate in this pattern despite surface resemblance; 1 = mechanism cannot operate in this pattern.
+
+OUTPUT: Write a CSV to {OUTPUT_FILE} with header incident_id,pattern,score and exactly one row per incident-pattern pair (40 incidents x 5 patterns = 200 rows). Use a script or file write; verify the row count is 200 before finishing, and report the count and the file path in your final message.
