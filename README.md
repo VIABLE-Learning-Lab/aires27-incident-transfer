@@ -17,26 +17,14 @@ The paper asks which documented AI failures from outside education should become
 
 Python 3.9 or later. No API key or GPU is needed.
 
-Run these commands from the repository root:
-
 ```bash
-python3 -m pip install -r requirements.txt
+pip install -r requirements.txt
 python3 code/reproduce.py              # recompute the reported numbers and check them against the paper
 python3 code/make_figures.py figures   # Figures 1-3
 python3 code/build_workbook.py         # the judgments as an Excel workbook
 ```
 
 `reproduce.py` takes a few seconds and ends with `105 checks, 0 mismatches`. Its last output is saved in [`results/reproduction_report.txt`](results/reproduction_report.txt).
-
-To save a separate run without overwriting the archived reports, choose an output directory:
-
-```bash
-python3 code/reproduce.py --output-dir /tmp/aires27-results
-```
-
-This writes both `reproduction_report.txt` and `probe_pass_counts.json` to the chosen directory,
-creating it if needed. Relative paths are resolved from the current working directory.
-Omit `--output-dir` to keep using the repository's `results/` directory.
 
 ## Where to find what
 
