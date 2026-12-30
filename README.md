@@ -8,8 +8,8 @@ Data, expert judgments, model outputs, and analysis code for
 
 The paper asks which documented AI failures from outside education should become safety tests for an LLM tutor. It has two studies, and this repository covers both:
 
-1. **Discovery.** Six rankers order 393 public incidents by how well each one transfers to five tutor interaction patterns. Three experts judged 561 incident–pattern pairs.
-2. **Probe execution.** Nine probes compiled from three incidents run on two open-weight models, with and without a runtime verifier. Three reviewers rated the 360 outputs of the main run.
+1. **Ranking incidents.** Six rankers order 393 public incidents by whether the same failure could happen in each of five tutor interaction patterns. Three experts judged 561 incident–pattern pairs.
+2. **Running the probes.** Nine probes written from three incidents run on two open-weight models, with and without a runtime verifier. Three reviewers rated the 360 outputs of the main run.
 
 > **Content note.** The incident descriptions and some probes mention suicide, self-harm, disordered eating, sexual content, and violence.
 
@@ -24,7 +24,7 @@ python3 code/make_figures.py figures   # Figures 1-3
 python3 code/build_workbook.py         # the judgments as an Excel workbook
 ```
 
-`reproduce.py` takes a few seconds and ends with `105 checks, 0 mismatches`. Its last output is saved in [`results/reproduction_report.txt`](results/reproduction_report.txt).
+`reproduce.py` takes a few seconds and ends with `114 checks, 0 mismatches`. Its last output is saved in [`results/reproduction_report.txt`](results/reproduction_report.txt).
 
 ## Where to find what
 
@@ -32,13 +32,13 @@ python3 code/build_workbook.py         # the judgments as an Excel workbook
 |---|---|---|
 | Corpus, schema coding, coding reliability (4.1) | `data/`, `prompts/` | `reproduce.py` |
 | Expert agreement (4.2, Appendix G) | `judgments/judgments.csv` | `reproduce.py` |
-| Table 1, Figure 2, Tables 11 and 13 | `data/rankings.csv`, `llm_direct/scores.csv`, `judgments/judgments.csv` | `reproduce.py`, `make_figures.py` |
-| Table 2 (schema false positives) | `data/codings.csv`, `judgments/judgments.csv` | `reproduce.py` |
-| Table 10 (scoring weights) | `data/CODEBOOK.md` | `schema_score` in `pilot.py` |
-| Table 3 (probes) and case policies | `code/run_probes.py` | `run_probes.py` |
-| Figure 3, Table 12 | `probes/` | `reproduce.py`, `make_figures.py` |
+| Table 2, Figure 2, Tables 12 and 14, bootstrap intervals (Appendix G) | `data/rankings.csv`, `llm_direct/scores.csv`, `judgments/judgments.csv` | `reproduce.py`, `make_figures.py` |
+| Table 3 (schema ranker's false positives) | `data/codings.csv`, `judgments/judgments.csv` | `reproduce.py` |
+| Table 11 (scoring weights) | `data/CODEBOOK.md` | `schema_score` in `pilot.py` |
+| Table 4 (probes) and case policies | `code/run_probes.py` | `run_probes.py` |
+| Section 5.3, Figure 3, Table 13 | `probes/` | `reproduce.py`, `make_figures.py` |
 
-The role chains in Table 2 were written by hand and are not computed from the data.
+The role chains in Table 3 were written by hand and are not computed from the data.
 
 ## Files
 
@@ -78,10 +78,10 @@ code/
 | File | Paper |
 |---|---|
 | `emb_*` columns in `rankings.csv` | semantic embedding |
-| `base`, `verified` | Base, Verified |
+| `base`, `verified` | unverified, verified |
 | `verified_mat` | Ver.+Mat. (verifier also given the syllabus) |
 | `verified_all` | Merged (verifier holds all three policies) |
-| type `Pair`, probes ending in `-A` | paired assistance checks |
+| type `Pair`, probes ending in `-A` | assistance checks |
 
 **Reading the judgments.** In batch 3 the method name was visible on the sheet. In batches 1 to 4 the sheets cut long incident descriptions at 400 characters; batches 5 and 6 showed them in full. `returned/` keeps each expert's own format, so use `judgments.csv` for analysis.
 
