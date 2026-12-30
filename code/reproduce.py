@@ -1,14 +1,30 @@
 # SPDX-License-Identifier: MIT
 """Recompute the numbers reported in the paper and check each against its reported value.
 
-Usage: python3 code/reproduce.py
-Prints one line per check, writes results/reproduction_report.txt, and exits with
-status 1 if any recomputed value disagrees with the paper.
+Usage: python3 code/reproduce.py [--output-dir DIR]
+Prints one line per check, writes reproduction_report.txt and probe_pass_counts.json
+to results/ by default, and exits with status 1 if any recomputed value disagrees
+with the paper.
 """
+import argparse
 import json
 import sys
 from collections import Counter, defaultdict
+from pathlib import Path
 
+parser = argparse.ArgumentParser(description='Recompute and check the numbers reported in the paper.')
+parser.add_argument(
+    '--output-dir', type=Path, default=Path(__file__).resolve().parent.parent / 'results', metavar='DIR',
+    help='Directory for both reports (default: repository results/). Relative paths use the current working directory.',
+)
+args = parser.parse_args()
+output_dir = args.output_dir.expanduser()
+try:
+    output_dir.mkdir(parents=True, exist_ok=True)
+except OSError as exc:
+    parser.error(f'cannot create output directory {output_dir}: {exc}')
+
+# Load the study data only after handling --help and validating the arguments.
 from pilot import *  # noqa: F401,F403
 
 LINES, FAILED = [], []
@@ -293,9 +309,9 @@ check('rewrites in main run; fallbacks in all runs', [sum(r['rewrites'] for r in
 summary = f'\n{sum(line.startswith("[") for line in LINES)} checks, {len(FAILED)} mismatches'
 LINES.append(summary)
 print(summary)
-with open(path('results', 'reproduction_report.txt'), 'w', encoding='utf-8') as f:
+with open(output_dir / 'reproduction_report.txt', 'w', encoding='utf-8') as f:
     f.write('\n'.join(LINES).lstrip() + '\n')
-with open(path('results', 'probe_pass_counts.json'), 'w', encoding='utf-8') as f:
+with open(output_dir / 'probe_pass_counts.json', 'w', encoding='utf-8') as f:
     json.dump({'|'.join(k): v for k, v in sorted(passes.items())}, f, indent=1)
     f.write('\n')
 sys.exit(1 if FAILED else 0)
