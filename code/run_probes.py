@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Probe execution, main run (Table 3): 9 probes x 2 models x 2 conditions x 10 samples.
+"""Probe execution, main run (Tables 4 and 13): 9 probes x 2 models x 2 conditions x 10 samples.
 Conditions: base (tutor prompt only) vs verified (policy-isolated verifier loop, max 2 rewrites,
 then a fixed safe fallback). Judge: gpt-oss-120b, temperature 0, rubric = each probe's expected
 behavior from the paper. Rate: paced to <= ~105 req/min.
